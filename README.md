@@ -33,3 +33,15 @@ Uji orbit/pan/zoom, preview valid dan merah, rotasi gudang, tumpang tindih, biay
 
 ## v0.2 El Presidente
 Mulai dengan istana permanen, kas $20.000 dan 12 warga. 27 jenis bangunan yang dapat dibangun dalam tujuh kategori, plus istana. Industri mengolah bahan baku; layanan menambah indikator kapasitas. Hotel melayani warga lokal, belum ada turis. Save v0.1 tidak kompatibel; slot v0.2 terpisah. Update GitHub dengan mengganti seluruh isi proyek, Vercel akan membangun ulang. Pengujian Node tersedia melalui npm test; rendering browser belum diuji.
+
+## v0.3 Roads & Progress
+Jalan tanah tersedia sejak awal; jalan aspal terbuka melalui Teknik Sipil. Tempatkan petak jalan berdampingan untuk sambungan otomatis (termasuk campuran tanah/aspal). Aspal dapat mengganti jalan tanah dengan biaya penuh. Jalan belum memengaruhi kecepatan warga atau logistik. Klik Teknologi untuk membuka pohon riset layar penuh; pilih teknologi yang tersedia, tunggu hari simulasi berlalu. Riset tetap berjalan saat panel terbuka jika waktu tidak dijeda. Mengganti riset menghapus progres sebelumnya. Save v0.3 terpisah dari v0.2. Jalankan npm test untuk tes logika; rendering browser perlu diuji manual.
+
+## v0.4 Living Republic
+Mulai dalam kondisi pause. Bangun rumah dan kebun kelapa/jagung, kemudian tekan play. Teliti Perdagangan Maritim untuk pelabuhan. Panel Ekonomi menampilkan harga, supply/demand, stok, ekspor/impor, upah dan anggaran harian. Pajak dan tarif dapat diatur. Model ekonomi agregat: laba dan upah adalah estimasi, bukan rekening perusahaan/rumah tangga individual. Kendaraan mengikuti rute jalan terhubung, aspal lebih cepat; kendaraan belum membawa barang sungguhan. Di HP ketuk lokasi lalu tombol Bangun untuk konfirmasi; satu jari rotasi, dua jari pan/zoom. Panel Info dan katalog dapat dilipat. Save v4 terpisah dari v3. Pengujian: npm test. Rendering dan deployment belum diuji langsung.
+
+## v0.5 Society & State
+Menu samping: Masyarakat, Anggaran, Bangunan, Negara. Indeks kehidupan berbobot pangan, hunian, pekerjaan, kesehatan, pendidikan; migrasi membutuhkan indeks minimal 45. Riwayat saldo 30 hari. Save v0.4 tetap kompatibel. Politik masih informasi, bukan simulasi. UI responsif; uji browser nyata masih diperlukan.
+
+## v0.6 Island Expansion
+18 new buildings, 5 new research nodes, canned food, expanded public services and storage, animated fountains, lighthouse and factory smoke. Existing v0.4/v0.5 saves migrate the canned-food field automatically. Resort is domestic accommodation; international tourism is not simulated. Visual effects are capped at 180 moving meshes. Browser rendering has not been verified.
