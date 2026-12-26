@@ -4,6 +4,7 @@ export const edicts={
  pajak:{name:'Surga investor',cost:4,fx:{kapitalis:1,buruh:-.6}},
  libur:{name:'Festival keagamaan',cost:3,fx:{ulama:1,militer:-.3}},
  parade:{name:'Gaji tambahan tentara',cost:5,fx:{militer:1,ulama:-.3}},
+ bayi:{name:'Bonus bayi (kelahiran 2×)',cost:7,fx:{ulama:.4,kapitalis:-.3}},
  wisata:{name:'Promosi wisata',cost:5,income:9,fx:{kapitalis:.4,ulama:-.5}}
 };
 export const missions=[

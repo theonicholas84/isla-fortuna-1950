@@ -19,7 +19,11 @@ export const techs=[
 {id:'manufacturing',name:'Manufaktur Massal',days:32,req:['food','advanced'],unlocks:['foodworks','sugarworks']},
 {id:'commerce',name:'Perdagangan Modern',days:25,req:['tourism'],unlocks:['emporium']},
 {id:'science',name:'Ilmu Terapan',days:28,req:['medicine'],unlocks:['academy','medical']},
-{id:'shipping',name:'Ekspor Terpadu',days:28,req:['logistics'],unlocks:['customs','storage']}
+{id:'shipping',name:'Ekspor Terpadu',days:28,req:['logistics'],unlocks:['customs','storage']},
+{id:'society',name:'Gerakan Rakyat',days:16,req:['civil'],unlocks:['flats','union','cathedral']},
+{id:'tropic',name:'Pariwisata Tropis',days:24,req:['tourism'],unlocks:['beach','cabaret','bank','fort']},
+{id:'power',name:'Kelistrikan',days:30,req:['industry','engineering'],unlocks:['power','barracks']},
+{id:'aviation',name:'Zaman Udara dan Siaran',days:40,req:['power','logistics'],unlocks:['airport','tv']}
 ];
 export const requirement=type=>techs.find(t=>t.unlocks.includes(type));
 export const unlocked=(s,type)=>!requirement(type)||s.tech.done.includes(requirement(type).id);

@@ -1,0 +1,13 @@
+#births{position:fixed;z-index:7;left:10px;bottom:10px;padding:6px 12px;background:#161d22e8;color:#ece0c2;border:2px solid #c5a257;border-radius:20px;font-size:12px}
+body.clean-view #births,body:has(#nation.open) #births{display:none}
+@media(max-width:700px),(pointer:coarse) and (max-width:1000px){#births{top:54px;bottom:auto;left:6px;font-size:10px;padding:3px 8px}body.placing #births{display:none}}
+#tech-panel{background:radial-gradient(ellipse at top,#1f4b55,#0c181d)!important}
+.tech-column h3{font:bold 16px Georgia,serif;color:#f3e7c6;text-align:center;border-block:3px double #c5a257;padding:6px}
+.tech-node{position:relative;border:3px double #c5a257!important;border-radius:40px 14px 14px 40px!important;padding:10px 12px 10px 62px!important;min-height:96px;text-align:left}
+.tech-node::before{content:attr(data-icon);position:absolute;left:6px;top:50%;translate:0 -50%;width:46px;height:46px;display:grid;place-items:center;font-size:24px;border-radius:50%;background:radial-gradient(circle,#f3e7c6,#b9975a);border:2px solid #5a3d24}
+.tech-node.done{background:linear-gradient(#2f6b4f,#1d4634)!important}
+.tech-node.ready{background:linear-gradient(#2b6a80,#173f4e)!important;box-shadow:0 0 14px #6fd3e8aa}
+.tech-node.researching{background:linear-gradient(#9a6a1f,#5e3f12)!important;animation:glow 1.2s ease-in-out infinite alternate}
+.tech-node.locked{filter:grayscale(.7);opacity:.65}
+@keyframes glow{to{box-shadow:0 0 22px #ffd36e}}
+.tech-links path{stroke:#c5a257!important;stroke-width:3px;fill:none}

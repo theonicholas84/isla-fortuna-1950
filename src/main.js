@@ -23,3 +23,7 @@ import {hudUI} from './hud.js';
 hudUI(()=>state);
 import {fxUI} from './fx.js';
 fxUI(()=>state);
+import {optionsUI} from './options.js';
+optionsUI();
+import {expansionUI} from './expansion.js';
+expansionUI(()=>state);
