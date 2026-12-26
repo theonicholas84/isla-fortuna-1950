@@ -1,9 +1,12 @@
+import {politicsTick} from './politics.js';
+import {mobilityTick} from './mobility.js';
 import {society} from './society.js';
 import {initialEconomy,economyTick} from './economy.js';
 import {unlocked,researchTick} from './technology.js';
 import {isRoad} from './roads.js';
 export const types={house:{name:'Rumah',cost:450,w:1,d:1,homes:6,jobs:0},office:{name:'Kantor',cost:1200,w:2,d:2,jobs:3},coconut:{name:'Kelapa',cost:650,w:2,d:2,jobs:4,goods:'coconut'},cane:{name:'Tebu',cost:700,w:2,d:2,jobs:5,goods:'cane'},market:{name:'Pasar',cost:600,w:1,d:1,jobs:2},warehouse:{name:'Gudang',cost:800,w:2,d:1,jobs:2},port:{name:'Pelabuhan',cost:1500,w:2,d:2,jobs:4},road:{name:'Jalan',cost:40,w:1,d:1,jobs:0}};
 const extra={
+ dealer:['Dealer Mobil',1600,2,2,0,2,'Komersial','Menjual mobil kepada warga yang mampu; membutuhkan pekerja dan akses jalan.'],
  palace:['Istana Kepresidenan',0,5,5,0,0,'Pemerintahan','Pusat kekuasaan; tidak dapat dibongkar.'],
  villa:['Vila Kolonial',1100,2,2,10,0,'Hunian','Hunian luas untuk 10 warga.'], apartment:['Apartemen',1600,2,2,24,0,'Hunian','Hunian padat untuk 24 warga.'], shack:['Rumah Sederhana',180,1,1,3,0,'Hunian','Hunian murah untuk 3 warga.'],
  banana:['Kebun Pisang',550,2,2,0,4,'Pertanian','Menghasilkan pisang.','banana'], coffee:['Kebun Kopi',850,2,2,0,4,'Pertanian','Menghasilkan kopi.','coffee'], corn:['Ladang Jagung',500,2,2,0,3,'Pertanian','Menghasilkan jagung.','corn'], ranch:['Peternakan',950,3,2,0,4,'Pertanian','Menghasilkan daging.','meat'],
@@ -19,6 +22,7 @@ Object.assign(extra,{
  ministry:['Kementerian',2400,3,2,0,6,'Pemerintahan','Administrasi negara.'], station:['Pos Keamanan',700,1,1,0,2,'Pemerintahan','Kapasitas keamanan 8.'],
  depot:['Depot Logistik',1800,3,2,0,3,'Infrastruktur','Menambah kapasitas stok 160.'], fountain:['Air Mancur',400,1,1,0,0,'Infrastruktur','Dekorasi ruang publik.'], lighthouse:['Mercusuar',900,1,1,0,0,'Infrastruktur','Penanda pesisir dekoratif.'], garden:['Kebun Raya',950,3,2,0,0,'Infrastruktur','Ruang hijau.'],
  pier:['Dermaga Dagang',2200,3,2,0,6,'Infrastruktur','Kapasitas perdagangan.']});
+Object.assign(extra,{radio:['Radio Nasional',950,2,1,0,3,'Pemerintahan','Siaran nasional meningkatkan dukungan.'],monument:['Monumen Presiden',700,1,1,0,0,'Infrastruktur','Monumen untuk memperindah kota.'],newspaper:['Percetakan Koran',850,2,1,0,2,'Komersial','Layanan penerbitan domestik.']});
 for(const [id,[name,cost,w,d,homes,jobs,category,desc,goods]] of Object.entries(extra))types[id]={name,cost,w,d,homes,jobs,category,desc,goods};
 for(const [category,ids] of Object.entries({Hunian:['house'],Pemerintahan:['office'],Pertanian:['coconut','cane'],Komersial:['market'],Infrastruktur:['warehouse','port','road']}))for(const id of ids)types[id].category=category;
 types.road.name='Jalan Tanah';types.road.desc='Jalan tanah yang terhubung otomatis.';types.asphalt={name:'Jalan Aspal',cost:100,w:1,d:1,jobs:0,category:'Infrastruktur',desc:'Jalan beraspal; dapat menggantikan jalan tanah.'};
@@ -30,5 +34,5 @@ export function validate(s,b){if(!types[b.type]||!Number.isInteger(b.x)||!Number
 export function place(s,b){const error=validate(s,b);if(error)return error;s.cash-=types[b.type].cost;if(b.type==='asphalt')s.buildings=s.buildings.filter(o=>!(o.type==='road'&&o.x===b.x&&o.z===b.z));s.buildings.push({...b,id:s.next++});return ''}
 export function demolish(s,id){s.buildings=s.buildings.filter(b=>b.id!==id||b.type==='palace')}
 export function metrics(s){let homes=0,jobs=0;for(const b of s.buildings){homes+=types[b.type].homes||0;jobs+=types[b.type].jobs||0}const count=t=>s.buildings.filter(b=>b.type===t).length;return {health:count('clinic')*12+count('hospital')*32,education:count('school')*16+count('college')*28,security:count('police')*12+count('barracks')*20+count('station')*8,green:count('park')+4*count('plaza')+count('fountain')+6*count('garden'),homes,jobs,workers:Math.min(s.pop,jobs),housed:Math.min(s.pop,homes)}}
-export function tick(s){s.day++;researchTick(s);const m=metrics(s);economyTick(s,types,recipes);s.history=(s.history||[]).concat(s.economy.balance).slice(-30);const a=society(s,types);if(s.day%5===0&&s.pop<m.homes&&a.food>=.5&&a.living>=45)s.pop++;}
+export function tick(s){s.day++;researchTick(s);const m=metrics(s);economyTick(s,types,recipes);mobilityTick(s);s.history=(s.history||[]).concat(s.economy.balance).slice(-30);const a=society(s,types);politicsTick(s,a);if(s.day%5===0&&s.pop<m.homes&&a.food>=.5&&a.living>=45)s.pop++;}
 export function encode(s){return JSON.stringify({version:4,state:s})}export function decode(raw){const o=JSON.parse(raw);if(o.version!==4||!o.state||!Array.isArray(o.state.buildings)||!Number.isFinite(o.state.cash)||!o.state.stock||!Number.isFinite(o.state.day)||!Number.isFinite(o.state.pop)||!Number.isFinite(o.state.next)||o.state.buildings.some(b=>!types[b.type]||!Number.isInteger(b.x)||!Number.isInteger(b.z)||!Number.isInteger(b.rot)))throw Error('Save tidak valid');if(!o.state.tech||!Array.isArray(o.state.tech.done))throw Error('Save teknologi tidak valid');if(!o.state.economy)throw Error('Save ekonomi tidak valid');o.state.stock.canned??=0;o.state.economy.prices.canned??=16;return o.state}

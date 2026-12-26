@@ -1,10 +1,10 @@
 export const techs=[
 {id:'survey',name:'Survei Wilayah',days:0,req:[],unlocks:['shack','house','coconut','cane','corn','market','road','office','warehouse']},
 {id:'agriculture',name:'Agrikultur Modern',days:12,req:['survey'],unlocks:['banana','coffee','ranch']},
-{id:'civil',name:'Administrasi Sipil',days:10,req:['survey'],unlocks:['police','school','park']},
-{id:'trade',name:'Perdagangan Maritim',days:14,req:['survey'],unlocks:['port','shop']},
+{id:'civil',name:'Administrasi Sipil',days:10,req:['survey'],unlocks:['police','school','park','radio','newspaper']},
+{id:'trade',name:'Perdagangan Maritim',days:14,req:['survey'],unlocks:['port','shop','dealer']},
 {id:'industry',name:'Mekanisasi Industri',days:22,req:['agriculture','trade'],unlocks:['mill','roaster','oil']},
-{id:'engineering',name:'Teknik Sipil',days:18,req:['civil'],unlocks:['asphalt','villa','plaza']},
+{id:'engineering',name:'Teknik Sipil',days:18,req:['civil'],unlocks:['asphalt','villa','plaza','monument']},
 {id:'welfare',name:'Kesejahteraan Publik',days:20,req:['civil'],unlocks:['clinic','apartment']},
 {id:'tourism',name:'Ekonomi Jasa',days:28,req:['trade','engineering'],unlocks:['restaurant','hotel']},
 {id:'housing',name:'Perencanaan Kota',days:20,req:['engineering'],unlocks:['bungalow','terrace','fountain']},

@@ -45,3 +45,12 @@ Menu samping: Masyarakat, Anggaran, Bangunan, Negara. Indeks kehidupan berbobot 
 
 ## v0.6 Island Expansion
 18 new buildings, 5 new research nodes, canned food, expanded public services and storage, animated fountains, lighthouse and factory smoke. Existing v0.4/v0.5 saves migrate the canned-food field automatically. Resort is domestic accommodation; international tourism is not simulated. Visual effects are capped at 180 moving meshes. Browser rendering has not been verified.
+
+## v0.7 Urban Life
+HUD ringkas; katalog dan inspector tertutup saat awal. Escape menutup panel. Dealer Mobil ($1600) terbuka melalui Perdagangan Maritim, memerlukan dua pekerja dan jalan terhubung untuk penjualan. Kepemilikan mobil tumbuh harian berdasarkan upah setelah pajak dan kecukupan pangan; maksimal 12 mobil divisualisasikan. Tidak ada stok kendaraan impor atau rekening individu. Save lama tetap didukung. Pengujian browser belum dilakukan.
+
+## v0.8 Viva El Presidente
+Menu Negara: dukungan rakyat, tiga dekret, event setiap 20 hari, Radio Nasional, Percetakan Koran dan Monumen. Tombol mata menyembunyikan HUD; tekan lagi untuk kembali. Save lama tetap kompatibel. Dekret memberi bonus dukungan sementara, bukan simulasi distribusi pangan. Belum diuji visual di browser.
+
+## v0.9 Living Island
+Grafis: Low mematikan bayangan dan buih pantai; Medium/High menaikkan resolusi. Siklus siang/malam dapat dimatikan. Kapal dekoratif muncul setelah pelabuhan dibangun; tidak mengangkut stok secara fisik. Lampu aspal berubah warna saat malam. Animasi mengikuti waktu simulasi. Konstruksi bertahap dan pathfinding pejalan kaki belum diterapkan.
