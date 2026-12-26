@@ -1,0 +1,8 @@
+#city-dock{position:fixed;right:10px;top:130px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:14px system-ui,sans-serif}
+#city-dock select,#city-dock>button{min-height:40px;padding:0 10px;border:1px solid #2f5d50;border-radius:8px;background:#f8f1dc;color:#1f3a33}
+#city-dock section{width:290px;max-height:50vh;overflow:auto;overscroll-behavior:contain;padding:8px;border-radius:10px;background:#f8f1dc;color:#1f3a33;box-shadow:0 4px 18px #0004}
+#city-dock [hidden]{display:none}
+#city-dock article button{display:flex;justify-content:space-between;width:100%;min-height:40px;align-items:center;background:none;border:0;border-bottom:1px solid #0002;color:inherit}
+#city-dock dl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:6px}
+#city-dock dd{margin:0}#city-dock progress{width:100%}#city-dock .loss{color:#b3261e}
+@media(max-width:700px){#city-dock{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}#city-dock section{position:fixed;left:8px;right:8px;width:auto;bottom:calc(200px + env(safe-area-inset-bottom,0px));max-height:40vh}}
