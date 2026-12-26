@@ -70,3 +70,9 @@ Tax office free at start; monthly tax accrual, manual/auto collection; weekly ex
 
 ## v0.13
 Citizen speech bubbles react to housing, jobs, health and treasury. Government buildings use compact contextual cards; palace links to government and agenda. Speech is visual, not audio.
+
+## v0.14
+Floating building cards follow camera projection. Harbor tabs show national manifest, settlement countdown and world prices. No change to settlement rules.
+
+## v0.15
+Shared national warehouse capacity includes ports and scales with upgrades. Overflow is discarded in reverse commodity order. Finance ledger tracks cash movements from this version, with monthly/yearly totals and trailing-period estimates. Three reversible laws affect reserves, effective tax and trade throughput. Citizens use camera-facing pixel sprites. Existing saves start a new finance history; no historical reconstruction. Browser rendering not verified.

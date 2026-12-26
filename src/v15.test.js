@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fresh} from './simulation.js';import {warehouseCapacity} from './warehouse.js';import {finance,recordFinance,periods} from './finance.js';import {toggleLaw,activeLaw} from './laws.js';
+test('port upgrade increases shared warehouse capacity',()=>{const s=fresh();assert.equal(warehouseCapacity(s),120);s.buildings.find(b=>b.type==='port').level=2;assert.equal(warehouseCapacity(s),170)});
+test('cash ledger separates receipts and annual totals',()=>{const s=fresh();finance(s);s.treasury={taxTotal:100,exportTotal:200};s.cash+=250;recordFinance(s);assert.deepEqual(periods(s,true)[0][1],{tax:100,exports:200,other:0,expense:50})});
+test('laws can be enacted and repealed',()=>{const s=fresh();toggleLaw(s,'ration');assert.equal(activeLaw(s,'ration'),true);toggleLaw(s,'ration');assert.equal(activeLaw(s,'ration'),false)});
