@@ -30,3 +30,6 @@ Pilih kartu bangunan, klik petak tanah; warna merah menandai lokasi tidak sah. R
 
 ## Verifikasi manual
 Uji orbit/pan/zoom, preview valid dan merah, rotasi gudang, tumpang tindih, biaya, pelabuhan tepi pantai, pembongkaran, pause, percepatan, simpan lalu reload dan muat. Tes otomatis hanya logika, bukan rendering browser. 
+
+## v0.2 El Presidente
+Mulai dengan istana permanen, kas $20.000 dan 12 warga. 27 jenis bangunan yang dapat dibangun dalam tujuh kategori, plus istana. Industri mengolah bahan baku; layanan menambah indikator kapasitas. Hotel melayani warga lokal, belum ada turis. Save v0.1 tidak kompatibel; slot v0.2 terpisah. Update GitHub dengan mengganti seluruh isi proyek, Vercel akan membangun ulang. Pengujian Node tersedia melalui npm test; rendering browser belum diuji.
