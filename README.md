@@ -54,3 +54,19 @@ Menu Negara: dukungan rakyat, tiga dekret, event setiap 20 hari, Radio Nasional,
 
 ## v0.9 Living Island
 Grafis: Low mematikan bayangan dan buih pantai; Medium/High menaikkan resolusi. Siklus siang/malam dapat dimatikan. Kapal dekoratif muncul setelah pelabuhan dibangun; tidak mengangkut stok secara fisik. Lampu aspal berubah warna saat malam. Animasi mengikuti waktu simulasi. Konstruksi bertahap dan pathfinding pejalan kaki belum diterapkan.
+
+## v0.10 Definitive Gameplay
+- New game: three starting scenarios with different cash, population and export revenue shares. Manual save remains compatible; starting a new game does not overwrite it until Save is pressed.
+- Agenda: five one-time optional milestone rewards. Start with housing, food, maritime research and a coastal port.
+- Labor allocation prioritizes farms, ports, industry, then other jobs; food imports limited by available cash; migration requires food, housing and jobs. Export revenue shares adjusted. Budget breakdown added.
+- Compact engraved-style HUD, daily balance, mutually exclusive national panels and responsive layout.
+- Tests: `npm test`. Browser rendering and mobile layout require manual verification. No new island maps or individual household economy.
+
+## v0.11 Modernization
+New games start with a free coastal port and palace. Existing saves retain their layout. Upgrade buildings via the property panel: level II requires Modernisasi Bangunan; level III requires Rekayasa Lanjutan. Housing and jobs increase by 50% of base per level (rounded up); maintenance increases. Roads use the existing asphalt replacement mechanic. New buildings use procedural model variants and existing commodities. Tree pivots are anchored at their base. Browser rendering has not been verified.
+
+## v0.12 Treasury & Trade
+Tax office free at start; monthly tax accrual, manual/auto collection; weekly export settlement and cash animations. Historical world price index uses World Bank GEP 2000 nominal benchmarks 1965–1982 (https://documents1.worldbank.org/curated/en/589561468126281885/pdf/Global-economic-prospects-and-the-developing-countries-2000.pdf). Before 1965 and after 1982 nearest benchmark held; gaps interpolated; processed goods and raw coconut/cane use proxies. Game prices are normalized, not actual dollars per physical unit. Domestic prices remain separate. Ship animation follows weekly schedule; cargo is accumulated abstractly. Existing saves receive a free tax office if the starter tile is vacant; otherwise build it manually.
+
+## v0.13
+Citizen speech bubbles react to housing, jobs, health and treasury. Government buildings use compact contextual cards; palace links to government and agenda. Speech is visual, not audio.

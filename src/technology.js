@@ -1,8 +1,8 @@
 export const techs=[
-{id:'survey',name:'Survei Wilayah',days:0,req:[],unlocks:['shack','house','coconut','cane','corn','market','road','office','warehouse']},
+{id:'survey',name:'Survei Wilayah',days:0,req:[],unlocks:['shack','house','coconut','cane','corn','market','road','office','warehouse','port']},
 {id:'agriculture',name:'Agrikultur Modern',days:12,req:['survey'],unlocks:['banana','coffee','ranch']},
 {id:'civil',name:'Administrasi Sipil',days:10,req:['survey'],unlocks:['police','school','park','radio','newspaper']},
-{id:'trade',name:'Perdagangan Maritim',days:14,req:['survey'],unlocks:['port','shop','dealer']},
+{id:'trade',name:'Perdagangan Maritim',days:14,req:['survey'],unlocks:['shop','dealer']},
 {id:'industry',name:'Mekanisasi Industri',days:22,req:['agriculture','trade'],unlocks:['mill','roaster','oil']},
 {id:'engineering',name:'Teknik Sipil',days:18,req:['civil'],unlocks:['asphalt','villa','plaza','monument']},
 {id:'welfare',name:'Kesejahteraan Publik',days:20,req:['civil'],unlocks:['clinic','apartment']},
@@ -12,6 +12,14 @@ export const techs=[
 {id:'medicine',name:'Institusi Modern',days:26,req:['welfare'],unlocks:['hospital','college','ministry','station']},
 {id:'logistics',name:'Logistik Modern',days:25,req:['engineering','trade'],unlocks:['depot','pier','lighthouse','refinery']},
 {id:'leisure',name:'Rekreasi Tropis',days:30,req:['tourism','housing'],unlocks:['cinema','resort','garden']}
+,
+{id:'modernization',name:'Modernisasi Bangunan · Level II',days:15,req:['civil'],unlocks:['courthouse','townhouse']},
+{id:'advanced',name:'Rekayasa Lanjutan · Level III',days:30,req:['modernization','engineering'],unlocks:['promenade']},
+{id:'agro',name:'Pertanian Intensif',days:22,req:['agriculture'],unlocks:['orchard','dairy']},
+{id:'manufacturing',name:'Manufaktur Massal',days:32,req:['food','advanced'],unlocks:['foodworks','sugarworks']},
+{id:'commerce',name:'Perdagangan Modern',days:25,req:['tourism'],unlocks:['emporium']},
+{id:'science',name:'Ilmu Terapan',days:28,req:['medicine'],unlocks:['academy','medical']},
+{id:'shipping',name:'Ekspor Terpadu',days:28,req:['logistics'],unlocks:['customs','storage']}
 ];
 export const requirement=type=>techs.find(t=>t.unlocks.includes(type));
 export const unlocked=(s,type)=>!requirement(type)||s.tech.done.includes(requirement(type).id);
