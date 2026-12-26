@@ -9,10 +9,10 @@ const modes={'':'Tanpa overlay',jam:'Kemacetan',power:'Listrik',welfare:'Kesejah
 const dirty=['mill','roaster','oil','cannery','refinery','foodworks','sugarworks'];
 export function cityUI(get,{inspect}){
  const layer=new T.Group(),trucks=new T.Group(),tiles=new T.Group();scene.add(layer,trucks,tiles);
- const tabs=[['profit','💰','Laba'],['world','🌍','Dunia'],['news','📰','Koran'],['mega','🏗️','Proyek'],['map','🗺️','Peta']];
+ const tabs=[['profit','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/></svg>','Laba'],['world','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>','Dunia'],['news','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H4zM17 9h3v10h-3M7 9h7M7 13h7M7 16h4"/></svg>','Koran'],['mega','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h13M6 8l5-4M16 4v7M14 11h4v3h-4zM3 21h9"/></svg>','Proyek'],['map','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>','Peta']];
  const icons={'':'✖️',jam:'🚚',power:'⚡',welfare:'❤️',smog:'🏭',tour:'📸',service:'🏥'};
  const drawer=document.createElement('aside');drawer.id='city-drawer';drawer.hidden=true;drawer.setAttribute('aria-label','Panel republik');
- drawer.innerHTML=`<header><h2></h2><button data-close aria-label="Tutup panel">✕</button></header><nav>${tabs.map(([k,i,t])=>`<button data-view="${k}">${i}<small>${t}</small></button>`).join('')}</nav><div class="body"></div>`;
+ drawer.innerHTML=`<div class="head"><h2></h2><button data-close aria-label="Tutup panel">✕</button></div><nav>${tabs.map(([k,i,t])=>`<button data-view="${k}">${i}<small>${t}</small></button>`).join('')}</nav><div class="body"></div>`;
  document.body.append(drawer);
  const panel=drawer.querySelector('.body'),pick={value:''},launch=[];let view='profit',seen=null;
  const sync=()=>{drawer.querySelector('h2').textContent=tabs.find(t=>t[0]===view)[2];for(const b of [...drawer.querySelectorAll('[data-view]'),...launch])b.classList.toggle('on',!drawer.hidden&&b.dataset.view===view);document.body.classList.toggle('city-open',!drawer.hidden)};
@@ -20,11 +20,12 @@ export function cityUI(get,{inspect}){
  const show=v=>{view=v;drawer.hidden=false;if(v==='news')for(const b of launch)b.classList.remove('new');for(const id of ['state-close','tech-close'])document.querySelector('#'+id)?.click();sync();list();panel.scrollTop=0};
  const add=(parent,v,icon,text)=>{const b=document.createElement('button');b.dataset.view=v;b.className='city-launch';b.innerHTML=`${icon}<small>${text}</small>`;b.onclick=e=>{e.stopPropagation();!drawer.hidden&&(view===v||parent.id==='dock')?close():show(v)};parent?.append(b);launch.push(b)};
  for(const [v,i,t] of tabs)add(document.querySelector('#national-nav'),v,i,t);
- setTimeout(()=>{const d=document.querySelector('#dock');if(d)add(d,'profit','🏛️','Republik')});
+ setTimeout(()=>{const d=document.querySelector('#dock');if(d)add(d,'profit','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg>','Republik')});
  addEventListener('click',e=>{if(e.target.closest?.('[data-state],#economy-open,#tech-open,#campaign-open,#dock [data-d]'))close()},true);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)close()});
  drawer.querySelector('[data-close]').onclick=close;
  for(const b of drawer.querySelectorAll('[data-view]'))b.onclick=()=>show(b.dataset.view);
+ let lg,stamp='',timer=0,open=null,cranes=[],fleet=[];
  const geo=new T.PlaneGeometry(.94,.94).rotateX(-Math.PI/2);
  const mats=[0xd9483b,0xe8b634,0x3f9e5a].map(color=>new T.MeshBasicMaterial({color,transparent:true,opacity:.55,depthWrite:false}));
  const tile=(x,z,v)=>{const m=new T.Mesh(geo,mats[v<.34?0:v<.67?1:2]);m.position.set(x,.2,z);tiles.add(m)};
@@ -50,7 +51,7 @@ export function cityUI(get,{inspect}){
    if(m.days){const arm=new T.Group();part(arm,0xe0a526,1,0,0,2.4,.1,.1);arm.position.y=3;part(g,0xe0a526,0,1.5,0,.12,3,.12);g.add(arm);cranes.push(arm)}});
   trucks.clear();fleet=lg.routes.filter(q=>q.path.length>1).slice(0,30).map((q,i)=>{const g=new T.Group();part(g,0x35566b,0,.2,.2,.24,.24,.2);part(g,0x6b4b32,0,.14,-.08,.26,.08,.4);part(g,{coconut:0x8a6a3b,cane:0x9cc34a,banana:0xf0d048,coffee:0x5b3524,corn:0xe9b93a,meat:0xb65b55}[q.good]||0xd8cfc0,0,.27,-.08,.22,.18,.32);trucks.add(g);return {g,path:q.path,f:i*1.7,flow:q.flow}});
   overlay();if(!drawer.hidden)list();}
- function list(){const s=get();if(view==='map'){panel.innerHTML=`<div class="lens">${Object.entries(modes).map(([k,v])=>`<button data-mode="${k}" class="${pick.value===k?'on':''}">${icons[k]}<small>${v}</small></button>`).join('')}</div><p class="legend">${pick.value==='jam'?'Hijau lancar, merah macet.':pick.value==='smog'?'Hijau bersih, merah tercemar.':'Hijau baik, merah kurang.'}</p>`;return}if(view!=='profit'){panel.innerHTML=viewHTML(s,view);return}
+ function list(){const s=get();if(view==='map'){panel.innerHTML=`<div class="lens">${Object.entries(modes).map(([k,v])=>`<button data-mode="${k}" class="${pick.value===k?'on':''}"><small>${v}</small></button>`).join('')}</div><p class="legend">${pick.value==='jam'?'Hijau lancar, merah macet.':pick.value==='smog'?'Hijau bersih, merah tercemar.':'Hijau baik, merah kurang.'}</p>`;return}if(view!=='profit'){panel.innerHTML=viewHTML(s,view);return}
   const rows=s.buildings.filter(b=>b.ledger||b.build).map(b=>({b,r:report(s,b)})).sort((a,c)=>c.r.profit-a.r.profit);
   panel.innerHTML=`<p>Estimasi nilai 30 hari terakhir. Material konstruksi: ${s.materials??60}.</p>`+(rows.map(({b,r},i)=>`<article><button data-id="${b.id}">${i===0&&r.profit>0?'★ ':''}${types[b.type].name} #${b.id}<b class="${r.profit<0?'loss':''}">$${r.profit}</b></button>${b.build?`<progress max="${b.build.need}" value="${b.build.done}"></progress>`:''}${open===b.id?`<dl><dt>Pendapatan</dt><dd>$${r.rev}</dd><dt>Biaya operasi</dt><dd>$${r.cost}</dd><dt>Laba</dt><dd>$${r.profit}</dd><dt>Stok nasional</dt><dd>${r.stock??'-'}</dd><dt>Pekerja</dt><dd>${b.build?(b.build.workers||0)+' tukang':r.workers}</dd><dt>Produktivitas</dt><dd>${r.productivity.toFixed(1)} /pekerja/hari</dd><dt>Kelancaran</dt><dd>${Math.round(r.flow*100)}%</dd></dl>`:''}</article>`).join('')||'<p>Belum ada data. Jalankan waktu permainan.</p>')}
  panel.onclick=e=>{const m=e.target.closest('[data-mode]');if(m){pick.value=m.dataset.mode;overlay();list();return}const a=e.target.closest('[data-act]');if(a){const err=act(get(),a.dataset.act,a.dataset.id);stamp='';list();if(err)panel.insertAdjacentHTML('afterbegin',`<p class="loss" role="alert">${err}</p>`);return}const id=+e.target.closest('[data-id]')?.dataset.id;const b=get().buildings.find(b=>b.id===id);if(!b)return;open=open===id?null:id;const [x,z]=cells(b)[0],dx=x-controls.target.x,dz=z-controls.target.z;controls.target.x+=dx;controls.target.z+=dz;controls.object.position.x+=dx;controls.object.position.z+=dz;if(!matchMedia('(max-width:700px)').matches)inspect(id);list()};
