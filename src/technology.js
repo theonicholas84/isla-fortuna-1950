@@ -23,7 +23,13 @@ export const techs=[
 {id:'society',name:'Gerakan Rakyat',days:16,req:['civil'],unlocks:['flats','union','cathedral']},
 {id:'tropic',name:'Pariwisata Tropis',days:24,req:['tourism'],unlocks:['beach','cabaret','bank','fort']},
 {id:'power',name:'Kelistrikan',days:30,req:['industry','engineering'],unlocks:['power','barracks']},
-{id:'aviation',name:'Zaman Udara dan Siaran',days:40,req:['power','logistics'],unlocks:['airport','tv']}
+{id:'aviation',name:'Zaman Udara dan Siaran',days:40,req:['power','logistics'],unlocks:['airport','tv']},
+{id:'irrigation',name:'Irigasi (panen +20%)',days:16,req:['agriculture'],unlocks:[]},
+{id:'fertilizer',name:'Pupuk Modern (panen +15%)',days:24,req:['irrigation'],unlocks:[]},
+{id:'cranes',name:'Derek Konstruksi (bangun 50% lebih cepat)',days:20,req:['engineering'],unlocks:[]},
+{id:'assembly',name:'Lini Perakitan (pabrik +20%)',days:28,req:['industry'],unlocks:[]},
+{id:'containers',name:'Peti Kemas (ekspor +10%)',days:30,req:['trade'],unlocks:[]},
+{id:'diplomacy',name:'Korps Diplomatik (hubungan naik)',days:22,req:['civil'],unlocks:[]}
 ];
 export const requirement=type=>techs.find(t=>t.unlocks.includes(type));
 export const unlocked=(s,type)=>!requirement(type)||s.tech.done.includes(requirement(type).id);

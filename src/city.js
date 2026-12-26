@@ -1,11 +1,12 @@
 import {types,cells,recipes,level} from './simulation.js';
+import {worldTick,done} from './world.js';
 import {isRoad,roadRoute} from './roads.js';
 const need=b=>Math.max(4,Math.min(30,Math.ceil(types[b.type].cost/100)));
 export function startBuild(b,up){if(b&&!isRoad(b.type))b.build={done:0,need:need(b)*(up?level(b):1),up:!!up};}
 const at=b=>cells(b)[0];
 export const dist=(a,b)=>Math.abs(at(a)[0]-at(b)[0])+Math.abs(at(a)[1]-at(b)[1]);
 const near=(s,b,list,r)=>!b.build&&s.buildings.some(o=>!o.build&&list.includes(o.type)&&dist(o,b)<=r);
-export const powered=(s,b)=>near(s,b,['palace'],9)||near(s,b,['generator'],11);
+export const powered=(s,b)=>done(s,'dam')||near(s,b,['palace'],9)||near(s,b,['generator'],11);
 export function logistics(s){
  const roads=s.buildings.filter(o=>isRoad(o.type)),by=new Map(roads.map(r=>[r.x+','+r.z,r]));
  const access=b=>{for(const [x,z] of cells(b))for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const r=by.get((x+dx)+','+(z+dz));if(r)return r}};
@@ -23,9 +24,11 @@ export function cityTick(s){
  const idle=s.pop-s.buildings.reduce((n,b)=>n+(s.economy.employment?.[b.id]||0),0);
  for(const b of sites){const w=Math.max(1,Math.min(4,Math.floor(idle/sites.length)));
   if(s.materials<w&&s.cash>=50){s.cash-=50;s.materials+=10}
-  const used=Math.min(w,s.materials);s.materials-=used;b.build.done+=used;b.build.workers=used;
+  const used=Math.min(w,s.materials);s.materials-=used;b.build.done+=used*(s.tech.done.includes('cranes')?1.5:1);b.build.workers=used;
   if(b.build.done>=b.build.need)delete b.build;}
- for(const q of logistics(s).routes)q.b.flow=q.flow;}
+ for(const q of logistics(s).routes)q.b.flow=q.flow;
+ const has=t=>s.tech.done.includes(t);for(const b of s.buildings)b.boost=types[b.type].goods?(has('irrigation')?1.2:1)*(has('fertilizer')?1.15:1):recipes[b.type]&&has('assembly')?1.2:1;
+ worldTick(s);}
 export function report(s,b){
  const h=b.ledger||[],sum=i=>Math.round(h.reduce((n,d)=>n+d[i],0));
  const workers=s.economy.employment?.[b.id]||0,good=types[b.type].goods||recipes[b.type]?.[1];
