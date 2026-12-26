@@ -1,0 +1,43 @@
+:root{--v-ink:#161d22;--v-panel:#1f2a30;--v-brass:#c5a257;--v-brass-dim:#77653c;--v-paper:#ece0c2;--v-red:#8e2f27;--v-serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+header,footer,#national-nav,#state-panel,#tech-panel,#economy-panel,#campaign-panel,#new-dialog,#nation{background:linear-gradient(180deg,#26333a,var(--v-ink));color:var(--v-paper);border-color:var(--v-brass)}
+header{border-bottom:3px double var(--v-brass);padding-left:92px;min-height:56px}
+footer,#national-nav,#state-panel,#campaign-panel,#new-dialog{border:1px solid var(--v-brass);outline:1px solid var(--v-brass-dim);outline-offset:-4px;border-radius:3px;box-shadow:0 10px 30px #0007}
+h1,h2,h3,.brand{font-family:var(--v-serif)}
+#stats span{padding:2px 12px;border-left:1px solid var(--v-brass-dim);font:600 15px var(--v-serif)}
+#stats small{display:block;font:11px system-ui;color:var(--v-brass)}
+button{background:linear-gradient(#34454d,#222f35);color:var(--v-paper);border:1px solid var(--v-brass-dim);border-radius:3px;box-shadow:inset 0 1px #fff2;transition:transform .12s,border-color .2s,filter .2s}
+button:hover:not(:disabled){background:linear-gradient(#45575f,#2b3a41);color:#fff;border-color:var(--v-brass);filter:brightness(1.12)}
+button:active:not(:disabled){transform:translateY(2px)}
+button.active{background:linear-gradient(#d9bb73,#a9853f);color:var(--v-ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #ffe29a;outline-offset:2px}
+#national-nav button{border-radius:50%;margin:2px;border-color:var(--v-brass-dim)}
+#state-panel:not([hidden]),#campaign-panel:not([hidden]),#tech-panel:not([hidden]),#economy-panel:not([hidden]),#new-dialog[open]{animation:v-in .28s ease-out}
+@keyframes v-in{from{opacity:0;transform:translateY(10px) scale(.985)}}
+#flag-btn{position:fixed;left:8px;top:6px;width:72px;height:50px;padding:3px;z-index:31;background:linear-gradient(#e2c77f,#8a6c2e);box-shadow:0 4px 12px #0008}
+#flag-btn svg,.n-flag svg{display:block;width:100%;height:100%}
+#flag-btn:hover svg{animation:v-wave 1s ease-in-out infinite}
+@keyframes v-wave{50%{transform:skewY(2deg) scaleX(.96)}}
+#nation{position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(400px,100vw);display:flex;flex-direction:column;border-right:3px double var(--v-brass);box-shadow:12px 0 40px #0009;transform:translateX(-105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+#nation.open{transform:none;visibility:visible}
+.n-head{display:flex;gap:14px;align-items:center;padding:16px;background:var(--v-red);border-bottom:3px double var(--v-brass)}
+.n-flag{width:96px;height:64px;flex:none;border:3px solid var(--v-brass)}
+.n-head h1{margin:0;font-size:22px;overflow-wrap:anywhere}.n-head p{margin:4px 0 0}
+.n-close{margin-left:auto;align-self:flex-start}
+.n-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--v-brass-dim)}
+.n-tabs button{border-radius:0;padding:11px 2px;font:14px var(--v-serif)}
+.n-tabs button.on{background:var(--v-paper);color:var(--v-ink)}
+.n-body{overflow:auto;padding:16px;flex:1}
+.n-body dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 16px;text-align:center}
+.n-body dt{color:var(--v-brass);font-size:12px}.n-body dd{margin:2px 0;font:bold 19px var(--v-serif)}
+.n-meter{display:grid;grid-template-columns:1fr auto;gap:4px;margin-bottom:11px}
+.n-meter i{grid-column:1/-1;height:8px;border:1px solid var(--v-brass-dim);background:linear-gradient(90deg,#b08d45,#e3c983) 0/var(--v) no-repeat #0d1316}
+.n-grid,.n-flags{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.n-flags{grid-template-columns:repeat(3,1fr)}.n-flags svg{width:100%;height:50px}
+.n-flags [aria-pressed=true]{border:2px solid #ffe29a}
+.n-link{text-align:left;padding:11px}.n-link b{display:block;font:bold 15px var(--v-serif)}.n-link small{opacity:.75}
+.n-body article{border:1px solid var(--v-brass-dim);padding:12px;margin-bottom:10px;background:#0003}.n-body article h3{margin:0}
+.n-body label{display:block;margin-bottom:12px}.n-body input{display:block;width:100%;margin-top:4px;padding:8px;background:var(--v-paper);color:var(--v-ink);border:1px solid var(--v-brass);font:15px var(--v-serif)}
+@media(max-width:700px){header{padding-left:68px}#flag-btn{width:54px;height:38px;left:6px}.brand{display:none}}
+@media(prefers-reduced-motion:reduce){#nation,button{transition:none}*{animation:none!important}}
+body.clean-view #flag-btn{display:none}
