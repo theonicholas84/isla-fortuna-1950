@@ -1,0 +1,26 @@
+#dock{position:fixed;right:8px;bottom:8px;z-index:25;display:flex;gap:6px}
+#dock button,#menu button{min-width:62px;min-height:54px;font-size:20px;touch-action:manipulation}
+#dock small,#menu small{display:block;font-size:11px}
+#menu{position:fixed;right:8px;bottom:72px;z-index:26;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;width:min(340px,calc(100vw - 16px));max-height:65dvh;overflow:auto;background:#161d22f5;border:1px solid #c5a257}
+#menu[hidden]{display:none}
+body.clean-view #menu{display:none}
+@media(max-width:700px),(pointer:coarse) and (max-width:1000px){
+ header{top:0;left:0;right:0;padding:4px 6px 4px 66px;flex-wrap:nowrap;min-height:48px}
+ header .tools,header .brand,#campaign-open,#national-nav,#build-toggle,#info-toggle,#government-alert,#clean-view{display:none!important}
+ #stats{width:100%;justify-content:space-between;gap:0}#stats span{padding:0 4px;font-size:12px}#stats small{font-size:9px}
+ #dock{left:0;right:0;bottom:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#161d22;border-top:2px solid #c5a257}
+ #dock button{flex:1}
+ footer{left:0!important;right:0;transform:none!important;width:100%;max-width:100%;bottom:70px!important;z-index:20;max-height:45dvh;overflow:auto}
+ body.hide-build footer{display:none}
+ #categories{display:flex;overflow-x:auto;gap:4px}#categories button{min-height:40px;flex:none}
+ .build{min-width:96px;min-height:96px}
+ #controls{display:none!important}
+ body.placing #controls{display:flex!important;left:6px!important;right:6px!important;bottom:76px!important;justify-content:center;gap:8px;z-index:19}
+ body.placing #controls [data-speed]{display:none}
+ body.placing #confirm-build,body.placing #rotate,body.placing #cancel{display:block;flex:1;min-height:52px;font-size:16px}
+ #confirm-build{background:#2f7a4f}
+ #state-panel,#campaign-panel{left:6px!important;right:6px!important;top:56px!important;bottom:76px!important;width:auto!important;max-height:none!important;overflow:auto;z-index:22}
+ #info{top:auto;bottom:76px;left:6px;right:6px;width:auto;max-height:38dvh;overflow:auto}
+ #nation{bottom:68px;width:100%}
+ #menu{left:8px;width:auto}
+}

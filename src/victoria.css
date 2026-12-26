@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe29a;outline-offse
 .n-flag{width:96px;height:64px;flex:none;border:3px solid var(--v-brass)}
 .n-head h1{margin:0;font-size:22px;overflow-wrap:anywhere}.n-head p{margin:4px 0 0}
 .n-close{margin-left:auto;align-self:flex-start}
-.n-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--v-brass-dim)}
+.n-tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--v-brass-dim)}
 .n-tabs button{border-radius:0;padding:11px 2px;font:14px var(--v-serif)}
 .n-tabs button.on{background:var(--v-paper);color:var(--v-ink)}
 .n-body{overflow:auto;padding:16px;flex:1}

@@ -1,6 +1,7 @@
 import './victoria.css';
 import {politics,decrees,decree,resolveEvent} from './politics.js';
 import {society} from './society.js';
+import {isle,tick,view,act} from './tropico.js';
 import {types} from './simulation.js';
 
 const FLAGS={
@@ -10,7 +11,7 @@ const FLAGS={
 };
 const flag=k=>`<svg viewBox="0 0 90 60" preserveAspectRatio="none" aria-hidden="true">${(FLAGS[k]||FLAGS.republik)[1]}</svg>`;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TABS={ikhtisar:'Ikhtisar',keputusan:'Keputusan',jurnal:'Jurnal',identitas:'Identitas'};
+const TABS={ikhtisar:'Ikhtisar',keputusan:'Keputusan',jurnal:'Jurnal',identitas:'Identitas',faksi:'Faksi',dekrit:'Dekrit',dunia:'Dunia',misi:'Misi'};
 
 export function nationUI(get){
  const $=s=>document.querySelector(s);
@@ -26,6 +27,7 @@ export function nationUI(get){
   const s=get(),p=politics(s),id=me();
   if(tab==='ikhtisar'){const a=society(s,types);return `<dl><div><dt>Kas</dt><dd>$${Math.round(s.cash).toLocaleString('id-ID')}</dd></div><div><dt>Warga</dt><dd>${s.pop}</dd></div><div><dt>Penganggur</dt><dd>${a.unemployed}</dd></div></dl>${meter('Dukungan rakyat',p.support)}${meter('Taraf hidup',a.living)}${meter('Pangan',a.food*100)}${meter('Hunian',a.housing*100)}<h2>Kementerian</h2><div class="n-grid">${link('[data-state=government]','Pemerintahan','Hukum dan kabinet')}${link('[data-state=budget]','Anggaran','Kas negara')}${link('#economy-open','Perdagangan','Pasar dan pajak')}${link('#tech-open','Teknologi','Pohon riset')}${link('[data-state=population]','Masyarakat','Kebutuhan warga')}${link('#campaign-open','Agenda','Tujuan nasional')}</div>`}
   if(tab==='keputusan'){const wait=Math.max(0,p.until-s.day);return (wait?`<p class="n-note">Keputusan berikutnya dalam ${wait} hari.</p>`:'')+decrees.map(d=>`<article><h3>${d.name}</h3><p>${d.desc}</p><button data-decree="${d.id}" ${wait||s.cash<d.cost?'disabled':''}>Tetapkan ($${d.cost})</button></article>`).join('')}
+  if(['faksi','dekrit','dunia','misi'].includes(tab))return view(s,tab,p.support,meter);
   if(tab==='jurnal')return (p.event?`<article><h3>Istana menunggu jawaban</h3><p>Setujui anggaran $150 untuk +6 dukungan selama 10 hari?</p><button data-event="fund" ${s.cash<150?'disabled':''}>Setujui</button> <button data-event="decline">Tolak</button></article>`:'')+(p.log.length?`<ol>${p.log.slice(0,20).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:'<p class="n-note">Jurnal masih kosong. Tetapkan keputusan pertama Anda.</p>');
   return `<label>Nama negara<input data-field="name" maxlength="28" value="${esc(id.name)}"></label><label>Pemimpin<input data-field="ruler" maxlength="28" value="${esc(id.ruler)}"></label><h2>Bendera</h2><div class="n-flags">${Object.entries(FLAGS).map(([k,f])=>`<button data-flag="${k}" aria-pressed="${k===id.flag}">${flag(k)}<span>${f[0]}</span></button>`).join('')}</div>`;
  }
@@ -40,9 +42,11 @@ export function nationUI(get){
   else if(d.go){open(false);$(d.go)?.click()}
   else if(d.decree){decree(get(),d.decree);render(true)}
   else if(d.event){resolveEvent(get(),d.event);render(true)}
+  else if(d.t){const [f,a]=d.t.split(':');act[f](get(),a);render(true)}
   else if(d.flag){me().flag=d.flag;render(true)}};
  box.oninput=e=>{const f=e.target.dataset.field;if(f){me()[f]=e.target.value;head()}};
  box.onkeydown=e=>{if(e.key==='Escape'){open(false);btn.focus()}e.stopPropagation()};
  addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
- render();setInterval(()=>render(),800);
+ render();setInterval(()=>{const s=get();isle(s);tick(s,politics(s).support);render()},800);
+ return {open,toggle:()=>open(box.inert),show:k=>{tabs.children[Object.keys(TABS).indexOf(k)].click();open(true)}};
 }

@@ -1,1 +1,1 @@
-{"name":"isla-fortuna","version":"0.15.0","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview","test":"node --test"},"dependencies":{"three":"0.170.0"},"devDependencies":{"vite":"6.0.5"}}
+{"name":"isla-fortuna","version":"0.20.0","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview","test":"node --test"},"dependencies":{"three":"0.170.0"},"devDependencies":{"vite":"6.0.5"}}
